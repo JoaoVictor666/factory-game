@@ -1,0 +1,24 @@
+name: Tarefa
+description: Algo novo ou uma melhoria
+body:
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: Objetivo
+      description: O que muda e por que isso importa?
+    validations:
+      required: true
+  - type: textarea
+    id: aceite
+    attributes:
+      label: Critério de aceite
+      description: Como provar que ficou pronto?
+      placeholder: |
+        - [ ] Ao fazer X, acontece Y
+    validations:
+      required: true
+  - type: textarea
+    id: notas
+    attributes:
+      label: Notas
+      description: Links, dúvidas ou o que fica de fora
