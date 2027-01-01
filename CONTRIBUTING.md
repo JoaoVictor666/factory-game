@@ -18,15 +18,17 @@ A `dev` é a branch padrão. Ninguém envia commits direto para `dev` ou `main`.
 
 ## 1. Escolha uma issue
 
-Trabalhe em uma issue por vez. No quadro do GitHub, ela passa por estas colunas:
+Trabalhe em uma issue por vez. No [quadro do projeto](https://github.com/users/JoaoVictor666/projects/1), ela passa por estas colunas:
 
 | Coluna | Significado |
 |---|---|
-| Ideias | Ainda não foi decidido se será feito |
-| Próximas | Tem critério de aceite e pode começar |
-| Fazendo | Em andamento, no máximo uma |
-| Revisão | Tem pull request aberto |
-| Pronto | Está na `dev` |
+| Backlog | Ainda falta prioridade ou critério de aceite |
+| Ready | Tem critério de aceite e pode começar |
+| In progress | Em andamento, no máximo uma |
+| In review | Tem pull request aberto |
+| Done | Está na `dev` |
+
+O campo **Priority** vai de P0, que bloqueia outras tarefas, a P2, que pode esperar. O campo **Size** indica o tamanho: tarefas L ou XL devem ser divididas antes de começar.
 
 Cada sprint do [roadmap](docs/05-roadmap.md) é uma milestone.
 
