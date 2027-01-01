@@ -3,8 +3,18 @@
 Toda mudança segue o mesmo caminho, inclusive as do dono do repositório:
 
 ```text
-issue → branch → commits → pull request → verificações → merge
+issue → branch → commits → pull request → verificações → merge na dev
 ```
+
+## Branches
+
+| Branch | Para que serve | Como recebe mudanças |
+|---|---|---|
+| `main` | Versão pública, sempre funcionando | Pull request da `dev`, ao fim de cada entrega |
+| `dev` | Próxima versão, em teste | Pull request de uma branch de trabalho |
+| `feat/...`, `fix/...`, `docs/...` | Uma issue | Seus commits |
+
+A `dev` é a branch padrão. Ninguém envia commits direto para `dev` ou `main`.
 
 ## 1. Escolha uma issue
 
@@ -16,14 +26,14 @@ Trabalhe em uma issue por vez. No quadro do GitHub, ela passa por estas colunas:
 | Próximas | Tem critério de aceite e pode começar |
 | Fazendo | Em andamento, no máximo uma |
 | Revisão | Tem pull request aberto |
-| Pronto | Está na `main` |
+| Pronto | Está na `dev` |
 
 Cada sprint do [roadmap](docs/05-roadmap.md) é uma milestone.
 
 ## 2. Crie uma branch
 
 ```bash
-git switch main
+git switch dev
 git pull
 git switch -c feat/12-grade-isometrica
 ```
@@ -49,16 +59,26 @@ Cada commit deve conter uma única mudança que faça sentido sozinha.
 
 ```bash
 git push -u origin feat/12-grade-isometrica
-gh pr create --web
+gh pr create --base dev --web
 ```
 
 Escreva `Closes #12` na descrição para fechar a issue junto com o merge. Leia o próprio diff antes de pedir revisão.
 
 Um pull request pequeno é mais fácil de revisar. Se ele resolve dois problemas, divida em dois.
 
-## 5. Faça o merge
+## 5. Faça o merge na `dev`
 
 O merge só acontece com as verificações verdes. Use **Squash and merge**, que junta os commits da branch em um só, e apague a branch depois.
+
+## 6. Publique na `main`
+
+Quando a `dev` tiver uma entrega completa e testada, abra um pull request dela para a `main`:
+
+```bash
+gh pr create --base main --head dev --web
+```
+
+Aqui, use **Create a merge commit**, nunca squash. O squash criaria um commit que a `dev` não conhece e causaria conflitos na próxima publicação. Não apague a `dev`.
 
 ## Quando algo está pronto
 
