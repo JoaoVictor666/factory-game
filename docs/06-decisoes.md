@@ -17,8 +17,9 @@ Registro das escolhas que afetam o projeto. Uma decisão antiga não é apagada:
 | D-011 | GitHub acessa a AWS por OIDC | Evita guardar chaves permanentes | Precisa de uma configuração inicial |
 | D-012 | Sem backend e sem contas na v1 | Menos custo e menos pontos de falha | O progresso fica só no navegador |
 | D-013 | Uma ferramenta só entra se resolver um problema e for verificada no CI | Permite usar várias ferramentas sem perder estabilidade | As versões ficam travadas e são atualizadas por pull request |
+| D-014 | Branch `dev` para integrar e `main` só para publicar | Permite testar antes que o público veja | Há um pull request a mais por entrega e dois ambientes para manter |
 
-Todas foram aceitas em 27/12/2026.
+D-001 a D-013 foram aceitas em 27/12/2026. D-014 foi aceita em 28/12/2026.
 
 ## Em aberto
 
